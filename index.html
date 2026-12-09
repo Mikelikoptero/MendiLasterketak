@@ -360,28 +360,29 @@
       flex-shrink: 0;
     }
 
-    .date-badge .day-num {
-      font-size: 1.1rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
+    /* 🆕 Orden dentro de la insignia: mes (arriba), día (medio), Lr/Ig (abajo) */
     .date-badge .month-name {
       font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      margin-top: 2px;
       color: #8c7f73;
+      line-height: 1;
     }
 
-    /* 🆕 Día de la semana en la insignia */
+    .date-badge .day-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 1px 0;
+    }
+
     .date-badge .weekday-name {
       font-size: 0.6rem;
       font-weight: 800;
       text-transform: uppercase;
-      margin-top: 1px;
       color: var(--accent-color);
       letter-spacing: 0.5px;
+      line-height: 1;
     }
 
     .race-info {
@@ -411,16 +412,6 @@
       padding: 2px 7px;
       border-radius: 2px;
       border: 1px solid var(--border-color);
-    }
-
-    .race-weekday-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: var(--accent-color);
-      color: #faf7f2;
-      padding: 2px 7px;
-      border-radius: 2px;
-      letter-spacing: 0.5px;
     }
 
     .calendar-empty {
@@ -2256,7 +2247,7 @@
       "abenduak": 12, "abendua": 12
     };
 
-    /* 🆕 Calcula el día de la semana (Lr o Ig) a partir de año, mes y día */
+    /* 🆕 Calcula el día de la semana (Lr o Ig) */
     function getWeekdayLabel(year, monthNum, day) {
       if (!year || !monthNum || !day) return '';
       const date = new Date(parseInt(year, 10), monthNum - 1, day);
@@ -2371,15 +2362,14 @@
           racesHtml += `
             <div class="calendar-item" onclick="selectUdalerria('${r.townKey}')">
               <div class="date-badge">
-                <span class="day-num">${r.day || '--'}</span>
                 <span class="month-name">${monthShortNames[r.monthNum] || ''}</span>
+                <span class="day-num">${r.day || '--'}</span>
                 ${weekdayLabel ? `<span class="weekday-name">${weekdayLabel}</span>` : ''}
               </div>
               <div class="race-info">
                 <span class="race-title">${r.raceName} ${r.edition ? `(${r.edition})` : ''}</span>
                 <div class="race-meta">
                   <span class="race-town-tag">${r.townTitle}</span>
-                  ${weekdayLabel ? `<span class="race-weekday-tag">${weekdayLabel}</span>` : ''}
                 </div>
               </div>
               <div class="marcaje-box" data-race-id="${raceId}"></div>
@@ -2437,8 +2427,17 @@
     /* ============================================ */
     async function init() {
       await cargarMarcajes();
-      renderList(searchInput.value, provinceSelect.value);
+
+      // 🔧 FIX: preparar estado inicial de las vistas antes de renderizar
+      mapContainer.style.display = 'none';
+      listContainer.style.display = 'none';
+      calendarContainer.style.display = 'flex';
+
+      // Renderizar la vista activa por defecto (Datak)
       renderCalendarGrid(searchInput.value, yearSelect.value, calendarProvinceSelect.value);
+
+      // Renderizar también las otras vistas para que estén listas al cambiar
+      renderList(searchInput.value, provinceSelect.value);
     }
 
     init();
