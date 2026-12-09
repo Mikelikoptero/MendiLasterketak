@@ -20,13 +20,13 @@
       --instagram-color: #c13584;
 
       /* 🎨 COLORES PASTEL PARA MARCAJES */
-      --pastel-mikel: #c8e6c9;      /* verde pastel */
+      --pastel-mikel: #c8e6c9;
       --pastel-mikel-border: #81c784;
-      --pastel-luken: #bbdefb;      /* azul pastel */
+      --pastel-luken: #bbdefb;
       --pastel-luken-border: #64b5f6;
-      --pastel-both: #f8bbd0;       /* rosa pastel */
+      --pastel-both: #f8bbd0;
       --pastel-both-border: #f06292;
-      --pastel-none: #f5f2eb;       /* beige neutro */
+      --pastel-none: #f5f2eb;
       --pastel-none-border: #dcd6cd;
     }
 
@@ -374,6 +374,16 @@
       color: #8c7f73;
     }
 
+    /* 🆕 Día de la semana en la insignia */
+    .date-badge .weekday-name {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 1px;
+      color: var(--accent-color);
+      letter-spacing: 0.5px;
+    }
+
     .race-info {
       flex: 1;
       display: flex;
@@ -403,175 +413,21 @@
       border: 1px solid var(--border-color);
     }
 
+    .race-weekday-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--accent-color);
+      color: #faf7f2;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.5px;
+    }
+
     .calendar-empty {
       text-align: center;
       color: #8c7f73;
       padding: 3rem 1rem;
       font-style: italic;
-    }
-
-    /* 🗓️ Calendario de pared */
-    .wall-calendar-container {
-      display: none;
-      width: 100%;
-      max-width: 1100px;
-      height: 100%;
-      max-height: calc(100vh - 180px);
-      background: var(--card-bg);
-      padding: 1.25rem;
-      border-radius: 3px;
-      border: 1px solid var(--border-color);
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .wall-calendar-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--bg-color);
-    }
-
-    .wall-calendar-toolbar h3 {
-      font-size: 1.05rem;
-      color: var(--primary-color);
-      font-weight: 700;
-    }
-
-    .wall-months-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .wall-month {
-      border: 1px solid var(--border-color);
-      border-radius: 3px;
-      overflow: hidden;
-      background: var(--card-bg);
-      width: 100%;
-    }
-
-    .wall-month-header {
-      background: var(--primary-color);
-      color: #f5f2eb;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .wall-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      background: var(--bg-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .wall-weekdays span {
-      padding: 7px 0;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #8c7f73;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .wall-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-
-    .wall-day {
-      min-height: 90px;
-      padding: 5px;
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      font-size: 0.75rem;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .wall-day:nth-child(7n) {
-      border-right: none;
-    }
-
-    .wall-day.empty {
-      background: var(--bg-color);
-      opacity: 0.4;
-    }
-
-    .wall-day-num {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #8c7f73;
-      align-self: flex-start;
-      line-height: 1;
-    }
-
-    .wall-day.today .wall-day-num {
-      background: var(--accent-color);
-      color: #faf7f2;
-      border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-    }
-
-    /* 🎨 Carreras en el calendario de pared */
-    .wall-race {
-      display: block;
-      padding: 3px 6px;
-      border-radius: 2px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1.2;
-      text-decoration: none;
-      color: var(--primary-color);
-      background: var(--pastel-none);
-      border-left: 3px solid var(--pastel-none-border);
-      cursor: pointer;
-      transition: background 0.15s ease;
-      word-break: break-word;
-    }
-
-    .wall-race:hover {
-      filter: brightness(0.95);
-    }
-
-    .wall-race.only-mikel {
-      background: var(--pastel-mikel);
-      border-left-color: var(--pastel-mikel-border);
-    }
-
-    .wall-race.only-luken {
-      background: var(--pastel-luken);
-      border-left-color: var(--pastel-luken-border);
-    }
-
-    .wall-race.both {
-      background: var(--pastel-both);
-      border-left-color: var(--pastel-both-border);
-    }
-
-    .wall-race-who {
-      display: inline-flex;
-      gap: 2px;
-      margin-left: 4px;
-      font-size: 0.65rem;
-      opacity: 0.75;
     }
 
     /* Estilos SVG */
@@ -655,7 +511,6 @@
       text-decoration: underline;
     }
 
-    /* 📋 Lista de años/ediciones con sangría y flecha */
     .sidebar-content ul {
       list-style: none;
       margin-left: 0;
@@ -680,7 +535,7 @@
       font-weight: 700;
     }
 
-    /* 🥾 Botones Track e Instagram (misma estética, tamaño reducido) */
+    /* 🥾 Botones Track e Instagram */
     .track-btn,
     .instagram-btn {
       display: inline-flex;
@@ -730,7 +585,6 @@
       filter: brightness(0) invert(1);
     }
 
-    /* Instagram solo logo: botón cuadrado compacto */
     .instagram-btn {
       padding: 4px;
       gap: 0;
@@ -741,7 +595,7 @@
       height: 16px;
     }
 
-    /* 🗂️ Nueva tarjeta de carrera en el panel lateral */
+    /* 🗂️ Tarjeta de carrera en el panel lateral */
     .race-card {
       border: 1px solid var(--border-color);
       border-radius: 3px;
@@ -794,7 +648,6 @@
       font-weight: 600;
     }
 
-    /* Fila de acciones: Track, Datuak y Azken urteak en una línea */
     .race-card-actions {
       display: flex;
       flex-wrap: wrap;
@@ -803,7 +656,6 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Botón desplegable (compartido por ambos menús) */
     .race-card-toggle {
       display: inline-flex;
       align-items: center;
@@ -878,7 +730,6 @@
       color: var(--primary-color);
     }
 
-    /* Datos de distancia/desnivel */
     .race-card-details .data-line {
       font-size: 0.95rem;
       margin-bottom: 0.3rem;
@@ -933,7 +784,6 @@
       border-color: var(--pastel-luken-border);
     }
 
-    /* En la lista del egutegio, alinear a la derecha */
     .calendar-item .marcaje-box {
       margin-left: auto;
     }
@@ -1014,16 +864,11 @@
       }
 
       .list-container,
-      .calendar-container,
-      .wall-calendar-container {
+      .calendar-container {
         order: 2;
         width: 100%;
         max-height: 70vh;
         border: 1px solid var(--border-color);
-      }
-
-      .wall-day {
-        min-height: 70px;
       }
     }
   </style>
@@ -1037,14 +882,13 @@
       <div class="view-toggle">
         <button class="toggle-btn" id="btnMap">Mapa</button>
         <button class="toggle-btn" id="btnList">Zerrenda</button>
-        <button class="toggle-btn" id="btnData">Datak</button>
-        <button class="toggle-btn active" id="btnWallCalendar">Egutegia</button>
+        <button class="toggle-btn active" id="btnData">Datak</button>
       </div>
     </div>
   </header>
 
   <div class="app-layout">
-    <!-- 1º EN MÓVIL: Panel Lateral con la información -->
+    <!-- Panel Lateral con la información -->
     <aside class="sidebar-fixed">
       <div class="sidebar-header">
         <h2 id="sidebarTitle">Aukeratu udalerria</h2>
@@ -1056,17 +900,17 @@
 
     <!-- Área principal -->
     <div class="main-area" id="mainArea">
-      <!-- 2º EN MÓVIL: Buscador -->
+      <!-- Buscador -->
       <div class="search-wrapper" id="searchWrapper">
         <input type="text" id="searchInput" class="search-input" placeholder="Bilatu udalerria edo lasterketa..." autocomplete="off">
       </div>
 
-      <!-- 3º EN MÓVIL: Mapa (Gipuzkoa) -->
+      <!-- Mapa (Gipuzkoa) -->
       <main class="map-container" id="mapContainer">
         <p>Mapa kargatzen...</p>
       </main>
 
-      <!-- 3º EN MÓVIL: Lista con Selector de Lurralde -->
+      <!-- Lista con Selector de Lurralde -->
       <div class="list-container" id="listContainer">
         <div class="list-toolbar">
           <span style="font-weight: 700; font-size: 0.9rem;">Lurraldea:</span>
@@ -1096,25 +940,6 @@
         </div>
         <div class="months-grid" id="calendarGrid"></div>
       </div>
-
-      <!-- Egutegia (calendario de pared) -->
-      <div class="wall-calendar-container" id="wallCalendarContainer">
-        <div class="wall-calendar-toolbar">
-          <h3>Egutegia</h3>
-          <div class="calendar-toolbar-filters">
-            <select id="wallProvinceSelect" class="calendar-province-select">
-              <option value="all" selected>Guztiak</option>
-              <option value="Gipuzkoa">Gipuzkoa</option>
-              <option value="Nafarroa">Nafarroa</option>
-            </select>
-            <select id="wallYearSelect" class="year-select">
-              <option value="2026">2026</option>
-              <option value="2027" selected>2027</option>
-            </select>
-          </div>
-        </div>
-        <div class="wall-months-grid" id="wallMonthsGrid"></div>
-      </div>
     </div>
   </div>
 
@@ -1126,22 +951,17 @@
     const mapContainer = document.getElementById('mapContainer');
     const listContainer = document.getElementById('listContainer');
     const calendarContainer = document.getElementById('calendarContainer');
-    const wallCalendarContainer = document.getElementById('wallCalendarContainer');
     const udalerriUl = document.getElementById('udalerriUl');
     const calendarGrid = document.getElementById('calendarGrid');
-    const wallMonthsGrid = document.getElementById('wallMonthsGrid');
     const searchInput = document.getElementById('searchInput');
     const yearSelect = document.getElementById('yearSelect');
     const provinceSelect = document.getElementById('provinceSelect');
     const calendarProvinceSelect = document.getElementById('calendarProvinceSelect');
-    const wallYearSelect = document.getElementById('wallYearSelect');
-    const wallProvinceSelect = document.getElementById('wallProvinceSelect');
     const tooltip = document.getElementById('mapTooltip');
 
     const btnMap = document.getElementById('btnMap');
     const btnList = document.getElementById('btnList');
     const btnData = document.getElementById('btnData');
-    const btnWallCalendar = document.getElementById('btnWallCalendar');
 
     /* ============================================ */
     /* CONFIGURACIÓN JSONBIN                        */
@@ -1215,10 +1035,6 @@
         marcajes[usuario].splice(index, 1);
       }
       actualizarBotonesMarcaje();
-      // Refrescar calendario de pared si está visible
-      if (wallCalendarContainer.style.display === 'flex') {
-        renderWallCalendar(wallProvinceSelect.value, wallYearSelect.value);
-      }
       await guardarMarcajes();
     }
 
@@ -2136,7 +1952,7 @@
       }
     };
 
-    /* Extrae todas las carreras de un municipio (para la vista Zerrenda) */
+    /* Extrae todas las carreras de un municipio */
     function getRacesFromTown(townData) {
       const races = [];
       if (!townData.edukia) return races;
@@ -2440,6 +2256,16 @@
       "abenduak": 12, "abendua": 12
     };
 
+    /* 🆕 Calcula el día de la semana (Lr o Ig) a partir de año, mes y día */
+    function getWeekdayLabel(year, monthNum, day) {
+      if (!year || !monthNum || !day) return '';
+      const date = new Date(parseInt(year, 10), monthNum - 1, day);
+      const weekday = date.getDay(); // 0=domingo, 6=sábado
+      if (weekday === 6) return 'Lr';
+      if (weekday === 0) return 'Ig';
+      return '';
+    }
+
     function parseRacesFromData() {
       const races = [];
       const tempDiv = document.createElement('div');
@@ -2479,6 +2305,8 @@
                     }
                   });
 
+                  const weekday = getWeekdayLabel(year, monthNum, day);
+
                   races.push({
                     townKey: key,
                     townTitle: townData.titulua,
@@ -2488,7 +2316,8 @@
                     edition: edition,
                     dateStr: dateStr,
                     monthNum: monthNum,
-                    day: day
+                    day: day,
+                    weekday: weekday
                   });
                 }
               }
@@ -2538,16 +2367,19 @@
 
         mRaces.forEach(r => {
           const raceId = generarRaceId(r.raceName);
+          const weekdayLabel = r.weekday || '';
           racesHtml += `
             <div class="calendar-item" onclick="selectUdalerria('${r.townKey}')">
               <div class="date-badge">
                 <span class="day-num">${r.day || '--'}</span>
                 <span class="month-name">${monthShortNames[r.monthNum] || ''}</span>
+                ${weekdayLabel ? `<span class="weekday-name">${weekdayLabel}</span>` : ''}
               </div>
               <div class="race-info">
                 <span class="race-title">${r.raceName} ${r.edition ? `(${r.edition})` : ''}</span>
                 <div class="race-meta">
                   <span class="race-town-tag">${r.townTitle}</span>
+                  ${weekdayLabel ? `<span class="race-weekday-tag">${weekdayLabel}</span>` : ''}
                 </div>
               </div>
               <div class="marcaje-box" data-race-id="${raceId}"></div>
@@ -2570,125 +2402,6 @@
         box.innerHTML = '';
         box.appendChild(crearBotonesMarcaje(raceId));
       });
-    }
-
-    /* ============================================ */
-    /* CALENDARIO DE PARED (Egutegia)               */
-    /* ============================================ */
-    const wallWeekDays = ["AL", "AR", "AZ", "OG", "OL", "LA", "IG"];
-
-    function renderWallCalendar(province = "all", year = "2027") {
-      wallMonthsGrid.innerHTML = "";
-      const allRaces = parseRacesFromData();
-
-      // Filtrar por año y provincia
-      const filteredRaces = allRaces.filter(r => {
-        const matchesYear = r.year === year;
-        const matchesProvince = province === "all" || r.townProvince === province;
-        return matchesYear && matchesProvince;
-      });
-
-      // Agrupar todas las carreras por mes y día
-      const byMonthDay = {};
-      filteredRaces.forEach(r => {
-        if (!r.monthNum || !r.day) return;
-        if (!byMonthDay[r.monthNum]) byMonthDay[r.monthNum] = {};
-        if (!byMonthDay[r.monthNum][r.day]) byMonthDay[r.monthNum][r.day] = [];
-        const exists = byMonthDay[r.monthNum][r.day].some(x => x.raceName === r.raceName);
-        if (!exists) byMonthDay[r.monthNum][r.day].push(r);
-      });
-
-      const yearNum = parseInt(year, 10);
-
-      for (let m = 1; m <= 12; m++) {
-        const monthDiv = document.createElement('div');
-        monthDiv.className = 'wall-month';
-
-        const header = document.createElement('div');
-        header.className = 'wall-month-header';
-        header.textContent = monthNames[m];
-        monthDiv.appendChild(header);
-
-        const weekdays = document.createElement('div');
-        weekdays.className = 'wall-weekdays';
-        wallWeekDays.forEach(d => {
-          const span = document.createElement('span');
-          span.textContent = d;
-          weekdays.appendChild(span);
-        });
-        monthDiv.appendChild(weekdays);
-
-        const daysDiv = document.createElement('div');
-        daysDiv.className = 'wall-days';
-
-        // Calcular primer día de la semana (lunes = 0 ... domingo = 6)
-        const firstDay = new Date(yearNum, m - 1, 1);
-        let firstWeekday = firstDay.getDay();
-        firstWeekday = (firstWeekday + 6) % 7;
-
-        const daysInMonth = new Date(yearNum, m, 0).getDate();
-
-        for (let i = 0; i < firstWeekday; i++) {
-          const empty = document.createElement('div');
-          empty.className = 'wall-day empty';
-          daysDiv.appendChild(empty);
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dayDiv = document.createElement('div');
-          dayDiv.className = 'wall-day';
-
-          const numEl = document.createElement('span');
-          numEl.className = 'wall-day-num';
-          numEl.textContent = d;
-          dayDiv.appendChild(numEl);
-
-          const dayRaces = byMonthDay[m] && byMonthDay[m][d];
-          if (dayRaces && dayRaces.length > 0) {
-            dayRaces.sort((a, b) => a.raceName.localeCompare(b.raceName));
-            dayRaces.forEach(r => {
-              const raceId = generarRaceId(r.raceName);
-              const mikel = estaMarcada(raceId, "mikel");
-              const luken = estaMarcada(raceId, "luken");
-
-              const raceEl = document.createElement('span');
-              raceEl.className = 'wall-race';
-
-              // Colores: verde (Mikel), azul (Luken), rosa (ambos), neutro (ninguno)
-              if (mikel && luken) {
-                raceEl.classList.add('both');
-              } else if (mikel) {
-                raceEl.classList.add('only-mikel');
-              } else if (luken) {
-                raceEl.classList.add('only-luken');
-              }
-
-              let whoLabel = '';
-              if (mikel && luken) whoLabel = 'M·L';
-              else if (mikel) whoLabel = 'M';
-              else if (luken) whoLabel = 'L';
-
-              if (whoLabel) {
-                raceEl.innerHTML = `${r.raceName}<span class="wall-race-who">${whoLabel}</span>`;
-              } else {
-                raceEl.textContent = r.raceName;
-              }
-
-              raceEl.title = `${r.raceName} — ${r.townTitle}${whoLabel ? ` (${whoLabel})` : ''}`;
-              raceEl.addEventListener('click', (e) => {
-                e.stopPropagation();
-                selectUdalerria(r.townKey);
-              });
-              dayDiv.appendChild(raceEl);
-            });
-          }
-
-          daysDiv.appendChild(dayDiv);
-        }
-
-        monthDiv.appendChild(daysDiv);
-        wallMonthsGrid.appendChild(monthDiv);
-      }
     }
 
     // Buscador en tiempo real
@@ -2715,14 +2428,6 @@
       renderCalendarGrid(searchInput.value, yearSelect.value, e.target.value);
     });
 
-    wallYearSelect.addEventListener('change', (e) => {
-      renderWallCalendar(wallProvinceSelect.value, e.target.value);
-    });
-
-    wallProvinceSelect.addEventListener('change', (e) => {
-      renderWallCalendar(e.target.value, wallYearSelect.value);
-    });
-
     provinceSelect.addEventListener('change', (e) => {
       renderList(searchInput.value, e.target.value);
     });
@@ -2734,14 +2439,13 @@
       await cargarMarcajes();
       renderList(searchInput.value, provinceSelect.value);
       renderCalendarGrid(searchInput.value, yearSelect.value, calendarProvinceSelect.value);
-      renderWallCalendar(wallProvinceSelect.value, wallYearSelect.value);
     }
 
     init();
 
     // Toggle entre Vistas
     function setActiveButton(activeBtn) {
-      [btnMap, btnList, btnData, btnWallCalendar].forEach(b => b.classList.remove('active'));
+      [btnMap, btnList, btnData].forEach(b => b.classList.remove('active'));
       activeBtn.classList.add('active');
     }
 
@@ -2750,7 +2454,6 @@
       mapContainer.style.display = 'flex';
       listContainer.style.display = 'none';
       calendarContainer.style.display = 'none';
-      wallCalendarContainer.style.display = 'none';
     });
 
     btnList.addEventListener('click', () => {
@@ -2758,7 +2461,6 @@
       mapContainer.style.display = 'none';
       listContainer.style.display = 'flex';
       calendarContainer.style.display = 'none';
-      wallCalendarContainer.style.display = 'none';
       renderList(searchInput.value, provinceSelect.value);
     });
 
@@ -2767,17 +2469,7 @@
       mapContainer.style.display = 'none';
       listContainer.style.display = 'none';
       calendarContainer.style.display = 'flex';
-      wallCalendarContainer.style.display = 'none';
       renderCalendarGrid(searchInput.value, yearSelect.value, calendarProvinceSelect.value);
-    });
-
-    btnWallCalendar.addEventListener('click', () => {
-      setActiveButton(btnWallCalendar);
-      mapContainer.style.display = 'none';
-      listContainer.style.display = 'none';
-      calendarContainer.style.display = 'none';
-      wallCalendarContainer.style.display = 'flex';
-      renderWallCalendar(wallProvinceSelect.value, wallYearSelect.value);
     });
   </script>
 </body>
